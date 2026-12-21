@@ -5,7 +5,7 @@
 #include <QApplication>
 
 #include <cassert>
-#include "fileio.h"
+#include <QFile>
 #include "qtconnectthreemenudialog.h"
 #include "trace.h"
 
@@ -22,7 +22,7 @@ int main(int argc, char *argv[])
   ribi::con3::QtMenuDialog w(resources);
   {
     const std::string icon_filename = resources.GetIconFilename();
-    assert(ribi::fileio::FileIo().IsRegularFile(icon_filename.c_str()));
+    assert(QFile::exists(icon_filename.c_str()));
     w.setWindowIcon(QIcon(QPixmap(icon_filename.c_str())));
   }
   w.show();

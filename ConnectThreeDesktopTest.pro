@@ -5,7 +5,6 @@ include(ConnectThreeDesktopTest.pri)
 include($$PWD/ribi_libraries/BoostAll.pri)
 
 include($$PWD/ribi_classes/CppAbout/CppAbout.pri)
-include($$PWD/ribi_classes/CppFileIo/CppFileIo.pri)
 include($$PWD/ribi_classes/CppHelp/CppHelp.pri)
 include($$PWD/ribi_classes/CppMenuDialog/CppMenuDialog.pri)
 include($$PWD/ribi_classes/CppQtAboutDialog/CppQtAboutDialog.pri)

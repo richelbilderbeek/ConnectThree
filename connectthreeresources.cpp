@@ -6,7 +6,6 @@
 #include <cstdio>
 #include <stdexcept>
 
-#include "fileio.h"
 
 
 #include <QFile>
@@ -91,19 +90,10 @@ void ribi::con3::Resources::Create() const
 
 void ribi::con3::Resources::CreateFile(const std::string& s)
 {
-  if (!fileio::FileIo().IsRegularFile(s))
-  {
-    const std::string filename = ":/images/" + s;
-    QFile f(filename.c_str());
-    f.copy(s.c_str());
-    if (!fileio::FileIo().IsRegularFile(s))
-    {
-      const std::string error = "Resources::CreateFile: file not found: '" + s
-        + "\', please add the file to a resource file, or correct the filename";
-      throw std::runtime_error(error);
-    }
-  }
-  assert(fileio::FileIo().IsRegularFile(s));
+  if (QFile::exists(s.c_str())) return;
+  //All files are in the resource file
+  QFile::copy((":/images/" + s).c_str(), s.c_str());
+  assert(QFile::exists(s.c_str()));
 }
 
 ///Removes all files

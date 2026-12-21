@@ -38,7 +38,6 @@ struct Game
   int GetRows() const noexcept;
   Square GetSquare(const int x, const int y) const noexcept;
   static std::string GetVersion() noexcept;
-  static std::vector<std::string> GetVersionHistory() noexcept;
 
   ///GetWinner returns the index of the winner.
   ///Returns draw if the board is full without a winner

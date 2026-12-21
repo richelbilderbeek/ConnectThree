@@ -5,14 +5,10 @@
 #include <string>
 #include <vector>
 
-
-
-
 #include <boost/tuple/tuple.hpp>
 
 #include "connectthreegame.h"
 #include "connectthreefwd.h"
-
 
 namespace ribi {
 
@@ -33,7 +29,6 @@ struct ConnectThreeWidget
     const int n_cols = 16,
     const int n_rows = 12);
 
-
   bool CanDoMove() const noexcept { return CanDoMove(m_x,m_y); }
   bool CanSelect(const int x, const int y) const noexcept;
 
@@ -45,11 +40,9 @@ struct ConnectThreeWidget
   ///Press select at the current place
   void DoMove() noexcept;
 
-
   const Game& GetGame() const noexcept { return m_game; }
   const std::bitset<3>& GetIsPlayerHuman() const noexcept { return m_is_player_human; }
   static std::string GetVersion() noexcept;
-  static std::vector<std::string> GetVersionHistory() noexcept;
   bool IsComputerTurn() const noexcept;
   bool IsHuman(const Player player) const noexcept;
   void OnKeyPress(const Key key) noexcept;

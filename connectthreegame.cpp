@@ -1,6 +1,5 @@
 
 
-
 #include "connectthreegame.h"
 
 #include <algorithm>
@@ -12,8 +11,6 @@
 
 #include "connectthreemove.h"
 #include "connectthreemovefactory.h"
-
-
 
 ribi::con3::Game::Game(
   const int n_cols,
@@ -77,20 +74,6 @@ ribi::con3::Square ribi::con3::Game::GetSquare(const int x, const int y) const n
 std::string ribi::con3::Game::GetVersion() noexcept
 {
   return "2.0";
-}
-
-std::vector<std::string> ribi::con3::Game::GetVersionHistory() noexcept
-{
-  return {
-    "2010-12-28: version 0.1: initial seperation of game logic from GUI",
-    "2011-01-09: version 0.2: converted square values to enum constant, fixed small constructor bug",
-    "2011-01-11: version 1.0: added that the game can end in a draw. First tested and debugged version",
-    "2011-04-19: version 1.1: added Restart method, removed m_is_player_human",
-    "2014-02-13: version 1.2: improved interface",
-    "2014-06-30: version 1.3: fixed bug in ribi::con3::ConnectThree::DoMove",
-    "2014-07-21: version 1.4: fixed another bug",
-    "2015-11-14: version 2.0: simplified classes"
-  };
 }
 
 ribi::con3::Winner ribi::con3::Game::GetWinner() const noexcept
@@ -620,11 +603,10 @@ bool ribi::con3::Game::IsPlayerHuman(const Player player, const std::bitset<3>& 
   {
     case Player::player1: return is_player_human[0];
     case Player::player2: return is_player_human[1];
-    case Player::player3: return is_player_human[2];
-    default:
-      assert(!"Should not get here");
+    default: break;
   }
-  return is_player_human[0];
+  assert(player == Player::player3);
+  return is_player_human[2];
 }
 
 ribi::con3::Square ribi::con3::Game::PlayerToSquare(const Player player) const noexcept
@@ -633,13 +615,11 @@ ribi::con3::Square ribi::con3::Game::PlayerToSquare(const Player player) const n
   {
     case Player::player1: return Square::player1;
     case Player::player2: return Square::player2;
-    case Player::player3: return Square::player3;
-    default:
-      assert(!"Should not get here");
+    default: break;
   }
-  return Square::player1;
+  assert(player == Player::player3);
+  return Square::player3;
 }
-
 
 void ribi::con3::Game::Restart() noexcept
 {
@@ -654,11 +634,10 @@ ribi::con3::Player ribi::con3::Game::SquareToPlayer(const Square square) const n
   {
     case Square::player1: return Player::player1;
     case Square::player2: return Player::player2;
-    case Square::player3: return Player::player3;
-    default:
-      assert(!"Should not get here");
+    default: break;
   }
-  return Player::player1;
+  assert(square == Square::player3);
+  return Player::player3;
 }
 
 ribi::con3::Winner ribi::con3::Game::SquareToWinner(const Square square) const noexcept
@@ -667,11 +646,10 @@ ribi::con3::Winner ribi::con3::Game::SquareToWinner(const Square square) const n
   {
     case Square::player1: return Winner::player1;
     case Square::player2: return Winner::player2;
-    case Square::player3: return Winner::player3;
-    default:
-      assert(!"Should not get here");
+    default: break;
   }
-  return Winner::player1;
+  assert(square == Square::player3);
+  return Winner::player3;
 }
 
 std::ostream& ribi::con3::operator<<(std::ostream& os, const ribi::con3::Game& c)
@@ -682,16 +660,12 @@ std::ostream& ribi::con3::operator<<(std::ostream& os, const ribi::con3::Game& c
   {
     for (int x=0; x!=n_cols; ++x)
     {
-      char d = ' ';
-      switch (c.GetSquare(x,y))
-      {
-        case Square::empty  : d = '.'; break;
-        case Square::player1: d = '1'; break;
-        case Square::player2: d = '2'; break;
-        case Square::player3: d = '3'; break;
-        default: assert(!"Should not get here");
-      }
-      os << d;
+      const Square square{c.GetSquare(x,y)};
+      os << (square == Square::empty ? '.'
+        : square == Square::player1 ? '1'
+        : square == Square::player2 ? '2'
+        : '3'
+      );
     }
     os << '\n';
   }

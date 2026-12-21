@@ -1,8 +1,6 @@
 
 
-
 #include "connectthreewidget.h"
-
 
 #include <cassert>
 #include <stdexcept>
@@ -74,14 +72,6 @@ std::string ribi::con3::ConnectThreeWidget::GetVersion() noexcept
   return "2.0";
 }
 
-std::vector<std::string> ribi::con3::ConnectThreeWidget::GetVersionHistory() noexcept
-{
-  return {
-    "2011-04-20: version 1.0: initial version"
-    "2015-11-14: version 1.1: simplified"
-  };
-}
-
 bool ribi::con3::ConnectThreeWidget::IsComputerTurn() const noexcept
 {
   return !IsHuman(m_game.GetActivePlayer());
@@ -125,11 +115,10 @@ int ribi::con3::ConnectThreeWidget::PlayerToIndex(const Player player) const noe
   {
     case Player::player1: return 0;
     case Player::player2: return 1;
-    case Player::player3: return 2;
-    default:
-      assert(!"Should not get here");
+    default: break;
   }
-  return 0;
+  assert(player == Player::player3);
+  return 2;
 }
 
 void ribi::con3::ConnectThreeWidget::Restart() noexcept

@@ -31,19 +31,24 @@ int ribi::con3::MenuDialog::ExecuteSpecific(const std::vector<std::string>& argv
       << std::endl;
   }
 
-  switch (c.GetWinner())
-  {
-    case Winner::player1  : std::cout << "Player 1 won the game"; break;
-    case Winner::player2  : std::cout << "Player 2 won the game"; break;
-    case Winner::player3  : std::cout << "Player 3 won the game"; break;
-    case Winner::draw     : std::cout << "The game ended in a draw"; break;
-    case Winner::no_winner:
-      assert(!"Should not get here");
-  }
+  std::cout << GetWinnerText(c.GetWinner());
 
   std::cout << std::endl;
 
   return 0;
+}
+
+std::string ribi::con3::MenuDialog::GetWinnerText(const Winner winner) noexcept
+{
+  switch (winner)
+  {
+    case Winner::player1: return "Player 1 won the game";
+    case Winner::player2: return "Player 2 won the game";
+    case Winner::player3: return "Player 3 won the game";
+    default: break;
+  }
+  assert(winner == Winner::draw);
+  return "The game ended in a draw";
 }
 
 ribi::About ribi::con3::MenuDialog::GetAbout() const noexcept
