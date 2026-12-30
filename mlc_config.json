@@ -1,5 +1,6 @@
 {
   "ignorePatterns": [
+    { "pattern": "^game/connect_three.html$" },
     { "pattern": "^mailto:" },
     { "pattern": "^https://richelbilderbeek.github.io/ConnectThree/play/$" },
     { "pattern": "^https://richelbilderbeek.github.io/ConnectThree/connect_three.deb$" },
