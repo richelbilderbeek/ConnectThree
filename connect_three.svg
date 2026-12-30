@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The symbol of the first player, see ConnectThreePlayer1.png -->
+<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50">
+  <rect width="50" height="50" fill="#f00"/>
+  <circle cx="25" cy="25" r="21.5" fill="none" stroke="#000" stroke-width="2.5"/>
+</svg>

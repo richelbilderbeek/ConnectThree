@@ -1,30 +1,20 @@
-
-
-
+#include <cstdlib>
+#include <ctime>
 
 #include <QApplication>
-
-#include <cassert>
-#include <QFile>
-#include "qtconnectthreemenudialog.h"
-#include "trace.h"
-
-#include <QFile>
 #include <QIcon>
 
+#include "qtconnectthreemenudialog.h"
 
 int main(int argc, char *argv[])
 {
   QApplication a(argc, argv);
-  START_TRACE();
-  ribi::con3::Resources resources;
+  a.setWindowIcon(QIcon(":/images/ConnectThreePlayer1.png"));
 
-  ribi::con3::QtMenuDialog w(resources);
-  {
-    const std::string icon_filename = resources.GetIconFilename();
-    assert(QFile::exists(icon_filename.c_str()));
-    w.setWindowIcon(QIcon(QPixmap(icon_filename.c_str())));
-  }
+  //Without this, the computers play the same game each time
+  std::srand(static_cast<unsigned int>(std::time(nullptr)));
+
+  ribi::con3::QtMenuDialog w;
   w.show();
   return a.exec();
 }

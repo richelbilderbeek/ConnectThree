@@ -2,71 +2,52 @@
 #define QTCONNECTTHREEWIDGET_H
 
 #include <bitset>
+#include <vector>
 
-
-
-
-
-#include <boost/signals2.hpp>
+#include <QImage>
 #include <QWidget>
-#include "connectthreewidget.h" //thanks to MOC :-(
 
+#include "connectthreegame.h"
 
 namespace ribi {
 namespace con3 {
 
-struct Resources;
-struct ConnectThreeWidget;
-
+///Shows the board and lets humans and computers do their moves.
+///Keeps track of which players are human
 class QtConnectThreeWidget : public QWidget
 {
-    Q_OBJECT
+  Q_OBJECT
+
 public:
   explicit QtConnectThreeWidget(
-    const Resources& resources,
-    QWidget *parent = 0,
-    const std::bitset<3>& is_player_human = std::bitset<3>(true),
-    const int n_cols = 16,
-    const int n_rows = 12
+    const std::bitset<3>& is_player_human,
+    QWidget *parent = nullptr
   );
 
+  ///Let the computer do a move
   void DoComputerTurn();
-  Player GetActivePlayer() const noexcept;
-  static std::string GetVersion() noexcept;
-  static std::vector<std::string> GetVersionHistory() noexcept;
-  Winner GetWinner() const noexcept;
+  const Game& GetGame() const noexcept { return m_game; }
   bool IsComputerTurn() const noexcept;
 
-  ///m_signal_valid_move is emitted on a valid move,
-  ///causing the game to be terminated or let
-  ///the next player do his/her move.
-  boost::signals2::signal<void ()> m_signal_valid_move;
-
 signals:
-
-public slots:
+  ///Emitted after each valid move, which may have ended the game
+  void valid_move();
 
 protected:
   void mousePressEvent(QMouseEvent * e) override final;
   void paintEvent(QPaintEvent *) override final;
 
+private:
+  Game m_game;
+  const std::bitset<3> m_is_player_human;
 
-  private:
+  ///The images of an empty square and of each player
+  const std::vector<QImage> m_images;
 
-  std::unique_ptr<ConnectThreeWidget> m_widget;
-  const QImage m_player1;
-  const QImage m_player2;
-  const QImage m_player3;
-  const QImage m_empty;
-  const QImage& GetImage(const Square sprite) const noexcept;
-
-  static const int m_sprite_width;
-  static const int m_sprite_height;
-
+  void DoMove(const Move& move);
 };
 
 } //~namespace con3
 } //~namespace ribi
-
 
 #endif // QTCONNECTTHREEWIDGET_H

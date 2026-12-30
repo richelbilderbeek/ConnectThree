@@ -1,30 +1,28 @@
-
-
 #include "qtshowwinnerdialog.h"
-#include <QKeyEvent>
+
 #include "ui_qtshowwinnerdialog.h"
 
-
-ribi::con3::QtShowWinnerDialog::QtShowWinnerDialog(
-  const std::string& filename,
-  const std::string& winner_text,
-  QWidget *parent) noexcept
+ribi::con3::QtShowWinnerDialog::QtShowWinnerDialog(const Winner winner, QWidget *parent) noexcept
   : QDialog(parent),
-    ui(new Ui::QtShowWinnerDialog)
+    ui(std::make_unique<Ui::QtShowWinnerDialog>())
 {
   ui->setupUi(this);
-  ui->label_image->setPixmap(QPixmap(filename.c_str()));
-  ui->label_footer->setText(winner_text.c_str());
-  ui->label_title->setText(winner_text.c_str());
-  this->setWindowFlags(Qt::WindowStaysOnTopHint);
+  const bool is_draw{winner == Winner::draw};
+  const QString text{is_draw ? "Draw" : "Winner"};
+  setWindowTitle(text);
+  ui->label_title->setText(text);
+  ui->label_footer->setText(text);
+  ui->label_image->setPixmap(QPixmap(
+    is_draw
+      ? QString(":/images/ConnectThreeEmpty.png")
+      : QString(":/images/ConnectThreePlayer%1.png").arg(static_cast<int>(winner))
+  ));
 }
 
-ribi::con3::QtShowWinnerDialog::~QtShowWinnerDialog() noexcept
-{
-  delete ui;
-}
+//Defined here, as only here the complete type of the user interface is known
+ribi::con3::QtShowWinnerDialog::~QtShowWinnerDialog() noexcept = default;
 
-void ribi::con3::QtShowWinnerDialog::keyPressEvent(QKeyEvent * e) noexcept
+void ribi::con3::QtShowWinnerDialog::mousePressEvent(QMouseEvent *)
 {
-  if (e->key() == Qt::Key_Escape) { close(); return; }
+  close();
 }

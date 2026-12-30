@@ -5,9 +5,6 @@
 #include <iostream>
 #include <iterator>
 
-#include <boost/lexical_cast.hpp>
-#include <boost/version.hpp>
-
 ribi::About::About(
     const std::string& author,
     const std::string& file_title,
@@ -30,13 +27,6 @@ ribi::About::About(
   AddLibrary(
     "About version: "
     + GetAboutVersion());
-  AddLibrary(
-    "Boost version: "
-    + GetBoostVersion());
-  AddLibrary(
-    "STL version: "
-    + GetStlVersion()
-    + " (GNU ISO C++ library)");
 }
 
 void ribi::About::AddLibrary(const std::string& s) noexcept
@@ -111,21 +101,3 @@ std::string ribi::About::GetAboutVersion() noexcept
 {
   return "1.8";
 }
-
-std::string ribi::About::GetBoostVersion() noexcept
-{
-  std::string s = BOOST_LIB_VERSION;
-  std::replace(
-    std::begin(s),
-    std::end(s),
-    '_',
-    '.'
-  );
-  return s;
-}
-
-std::string ribi::About::GetStlVersion() noexcept
-{
-  return boost::lexical_cast<std::string>(__VERSION__);
-}
-

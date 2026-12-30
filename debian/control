@@ -1,0 +1,20 @@
+Source: connect-three
+Section: games
+Priority: optional
+Maintainer: Richèl Bilderbeek <richel@richelbilderbeek.nl>
+Build-Depends: debhelper-compat (= 13), qt6-base-dev
+Standards-Version: 4.6.2
+Homepage: https://richelbilderbeek.github.io/ConnectThree/
+Vcs-Git: https://github.com/richelbilderbeek/ConnectThree.git
+Vcs-Browser: https://github.com/richelbilderbeek/ConnectThree
+Rules-Requires-Root: no
+
+Package: connect-three
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: qt6-qpa-plugins, qt6-wayland
+Description: turn-based tic-tac-toe-like game
+ A game for one, two or three players, in which the goal is to get
+ three symbols in a row, horizontally or vertically.
+ .
+ The computer can play too.

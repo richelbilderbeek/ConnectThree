@@ -111,8 +111,7 @@ const std::vector<ribi::Help::Option> ribi::Help::AddDefaultOptions(const std::v
     assert(max_length >= sz);
     const int n_spaces = max_length - sz;
     assert(n_spaces >= 0);
-    const std::string s = p.m_long
-      + (n_spaces > 0 ? std::string(n_spaces,' '): std::string());
+    const std::string s = p.m_long + std::string(n_spaces, ' ');
     assert(max_length == static_cast<int>(s.size()));
     const Option q(p.m_short,s,p.m_description);
     w.push_back(q);

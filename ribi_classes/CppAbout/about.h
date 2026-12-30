@@ -43,10 +43,6 @@ struct About
   ///Get the author of this class
   const std::string& GetAuthor() const noexcept { return m_author; }
 
-  ///GetBoostVersion returns the version of the current Boost library.
-  ///From http://www.richelbilderbeek.nl/CppGetBoostVersion.htm
-  static std::string GetBoostVersion() noexcept;
-
   ///Get the author of my classes
   static std::string GetDefaultAuthor() noexcept { return "Richel Bilderbeek"; }
 
@@ -59,10 +55,6 @@ struct About
   ///Get the date this class has been programmed on
   const std::string& GetProgrammedAt() const noexcept { return m_programmed_on; }
 
-
-  ///GetStlVersion returns the version number of the GCC STL currently installed.
-  ///From http://www.richelbilderbeek.nl/CppGetStlVersion.htm
-  static std::string GetStlVersion() noexcept;
 
   ///Get the URL this class can be downloaded from
   const std::string& GetUrl() const noexcept { return m_url; }

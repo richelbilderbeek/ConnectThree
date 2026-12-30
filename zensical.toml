@@ -9,19 +9,27 @@ extra_javascript = [
   "javascripts/goatcounter.js",
 ]
 
+# The theme of the website matches the theme of the game
+extra_css = [
+  "stylesheets/connect_three.css",
+]
+
 nav = [
   { "Start" = "README.md"},
+  "play.md",
+  "manual.md",
   { "Screenshots" = "screenshots.md" },
+  { "Requirements" = "requirements.md" },
   { "History" = "history.md" },
 ]
 
 [project.theme]
 # https://zensical.org/docs/setup/basics/?h=theme#theme-variant
 variant = "classic"
-palette.primary = "orange"
+palette.primary = "custom"
 
-favicon = "pics/r_written.svg"
-logo = "pics/r_written.svg"
+favicon = "sprites/ConnectThreePlayer1.png"
+logo = "sprites/ConnectThreePlayer1.png"
 
 # https://zensical.org/docs/setup/language/
 language = "en"

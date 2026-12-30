@@ -32,10 +32,28 @@ object_script*
 Makefile
 Makefile.Debug
 Makefile.Release
+.qmake.stash
+/build/
+/connect_three
+/connect_three_console
+/connect_three_test
+*.gcda
+*.gcno
+*_plugin_import.cpp
+qrc_*
 ui_*
 moc_*
-*_plugin_import.cpp
 *.autosave
 
 # Generated when building the website
 site/
+/docs/game/
+/docs/connect_three_windows.zip
+/docs/connect_three.deb
+
+# Generated when building the Debian package
+/debian/.debhelper/
+/debian/connect-three/
+/debian/debhelper-build-stamp
+/debian/files
+/debian/*.substvars

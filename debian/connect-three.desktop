@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Connect Three
+GenericName=Tic-tac-toe-like game
+Comment=A tic-tac-toe-like game for up to three players
+Exec=/usr/games/connect_three
+Icon=connect-three
+Terminal=false
+Categories=Game;BoardGame;
+Keywords=tic-tac-toe;three;row;

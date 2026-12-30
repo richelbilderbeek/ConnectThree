@@ -11,12 +11,5 @@
         <file>ConnectThreePlayer2Grey.png</file>
         <file>ConnectThreePlayer3.png</file>
         <file>ConnectThreePlayer3Grey.png</file>
-        <file>ConnectThreeGood1.png</file>
-        <file>ConnectThreeGood2.png</file>
-        <file>ConnectThreeWrong.png</file>
-        <file>R.png</file>
-        <file>ConnectThreeIcon.png</file>
-        <file>ConnectThree.css</file>
-        <file>ConnectThreeRetro.png</file>
     </qresource>
 </RCC>

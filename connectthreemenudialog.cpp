@@ -4,8 +4,6 @@
 
 
 #include "connectthreegame.h"
-#include "connectthreewidget.h"
-#include "connectthreemove.h"
 
 #include <cassert>
 #include <iostream>
@@ -21,7 +19,7 @@ int ribi::con3::MenuDialog::ExecuteSpecific(const std::vector<std::string>& argv
     return 1;
   }
 
-  Game c(15,5);
+  Game c(15, 5);
   const std::bitset<3> is_player_human(0);
   while (c.GetWinner() == Winner::no_winner)
   {
@@ -55,16 +53,14 @@ ribi::About ribi::con3::MenuDialog::GetAbout() const noexcept
 {
   About a(
     "Richel Bilderbeek",
-    "ConnectThree",
+    "Connect Three",
     "connect-three game",
-    "the 14th of November 2015",
-    "2010-2016",
-    "http://www.richelbilderbeek.nl/GameConnectThree.htm",
+    "the 30th of December 2026",
+    "2007-2026",
+    "https://richelbilderbeek.github.io/ConnectThree",
     GetVersion(),
     GetVersionHistory()
   );
-  a.AddLibrary("ConnectThree version: " + Game::GetVersion());
-  a.AddLibrary("ConnectThreeWidget version: " + ConnectThreeWidget::GetVersion());
   a.AddLibrary("Special thanks to Mark Wiering for his excellent bug reports");
   return a;
 }
@@ -85,7 +81,7 @@ ribi::Help ribi::con3::MenuDialog::GetHelp() const noexcept
 
 std::string ribi::con3::MenuDialog::GetVersion() const noexcept
 {
-  return "7.1";
+  return "7.2";
 }
 
 std::vector<std::string> ribi::con3::MenuDialog::GetVersionHistory() const noexcept
@@ -103,5 +99,6 @@ std::vector<std::string> ribi::con3::MenuDialog::GetVersionHistory() const noexc
     "2014-01-23: version 6.6: command-line version displays a game",
     "2015-11-14: version 7.0: moved to own GitHub",
     "2016-01-09: version 7.1: web application also works again",
+    "2026-12-30: version 7.2: uses Qt 6, can be played in the browser, computers play a different game each time",
   };
 }
