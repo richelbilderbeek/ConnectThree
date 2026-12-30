@@ -16,7 +16,7 @@ from playwright.sync_api import sync_playwright
 
 TIMEOUT_SECS = 60
 # How well an image is recognized, at most 1.0
-MIN_MATCH = 0.95
+MIN_MATCH = 0.98
 SQUARE_SIZE = 50
 N_COLS = 16
 N_ROWS = 8
@@ -46,10 +46,14 @@ def main():
             # Compare absolute colors, as an empty square is nearly even
             diff = cv2.matchTemplate(shot, read_sprite(name),
                                      cv2.TM_SQDIFF_NORMED)
+            # Best matches first, ignore the shifted copies of these
+            rows, columns = numpy.where(diff < 1.0 - MIN_MATCH)
             places = []
-            for y, x in zip(*numpy.where(diff < 1.0 - MIN_MATCH)):
-                if all(abs(x - a) + abs(y - b) > 10 for a, b in places):
-                    places.append((int(x), int(y)))
+            for i in numpy.argsort(diff[rows, columns], kind="stable"):
+                x, y = int(columns[i]), int(rows[i])
+                if all(max(abs(x - a), abs(y - b)) > SQUARE_SIZE // 2
+                       for a, b in places):
+                    places.append((x, y))
             return places
 
         def wait_for(name, number):

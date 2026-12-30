@@ -84,5 +84,6 @@ jobs:
       - name: Build the game
         run: |
           make distclean
+          rm --force *.o
           qmake6 connect_three.pro
           make --silent -j$(nproc)
